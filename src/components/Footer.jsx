@@ -17,7 +17,7 @@ const socials = [
   { icon: LinkedinIcon, href: 'https://www.linkedin.com/in/raghavgoyall/', label: 'LinkedIn' },
   { icon: Mail, href: 'mailto:1011raghavgoyal@gmail.com', label: 'Email' },
   { icon: Phone, href: 'tel:+919255539739', label: 'WhatsApp' },
-  { icon: ResumeIcon, href: 'https://drive.google.com/file/d/13tjKFrVp4k6WPhkkGwuAflep5IQ0lwI7/view?usp=sharing', label: 'Resume' },
+  { icon: ResumeIcon, href: 'https://drive.google.com/file/d/1cB1jZRU1JI8Astefdk6vqEcG-fJJG88Y/view?usp=sharing', label: 'Resume' },
 ];
 
 export default function Footer() {

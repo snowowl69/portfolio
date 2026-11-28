@@ -223,7 +223,7 @@ export default function Hero() {
             </a>
 
             <a
-              href="https://drive.google.com/file/d/13tjKFrVp4k6WPhkkGwuAflep5IQ0lwI7/view?usp=sharing"
+              href="https://drive.google.com/file/d/1cB1jZRU1JI8Astefdk6vqEcG-fJJG88Y/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               data-magnetic

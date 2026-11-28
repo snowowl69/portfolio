@@ -16,7 +16,7 @@ const contactLinks = [
   { icon: Phone, label: 'Call / WhatsApp', value: '+91 9255539739', href: 'tel:+919255539739' },
   { icon: LinkedinIcon, label: 'LinkedIn', value: 'linkedin.com/in/raghavgoyall', href: 'https://www.linkedin.com/in/raghavgoyall/' },
   { icon: GithubIcon, label: 'GitHub', value: 'github.com/snowowl69', href: 'https://github.com/snowowl69' },
-  { icon: FileText, label: 'Resume / CV', value: 'Download PDF', href: 'https://drive.google.com/file/d/13tjKFrVp4k6WPhkkGwuAflep5IQ0lwI7/view?usp=sharing' },
+  { icon: FileText, label: 'Resume / CV', value: 'Download PDF', href: 'https://drive.google.com/file/d/1cB1jZRU1JI8Astefdk6vqEcG-fJJG88Y/view?usp=sharing' },
 ];
 
 export default function Connect() {
