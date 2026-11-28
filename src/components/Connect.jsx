@@ -22,17 +22,48 @@ const contactLinks = [
 export default function Connect() {
   const [titleRef, titleInView] = useScrollAnimation({ threshold: 0.3 });
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState({ state: 'idle', message: '' }); // 'idle' | 'sending' | 'success' | 'error'
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSending(true);
-    // EmailJS integration placeholder
-    setTimeout(() => {
-      setSending(false);
-      setFormData({ name: '', email: '', message: '' });
-      alert('Message sent! (Connect EmailJS for production)');
-    }, 1500);
+    setStatus({ state: 'sending', message: 'Transmitting packet to Raghav...' });
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '258fdc9c-3134-4d25-81ad-6215a632582c',
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          subject: `Portfolio Contact from ${formData.name} (raghavgoyal.codes)`,
+          from_name: 'Raghav Goyal Portfolio',
+        }),
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setStatus({
+          state: 'success',
+          message: '✓ Message transmitted successfully! I will reply to your email shortly.',
+        });
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setStatus({
+          state: 'error',
+          message: data.message || 'Transmission failed. Please reach out directly via email.',
+        });
+      }
+    } catch (err) {
+      setStatus({
+        state: 'error',
+        message: 'Network error. Please reach out directly to 1011raghavgoyal@gmail.com',
+      });
+    }
   };
 
   return (
@@ -93,9 +124,49 @@ export default function Connect() {
             <label className="font-mono" style={{ fontSize: '0.7rem', color: '#6366F1', letterSpacing: '0.1em' }}>{'>'} MESSAGE</label>
             <textarea className="terminal-input" placeholder="What do you want to build?" rows={4} style={{ resize: 'vertical', fontFamily: "'JetBrains Mono', monospace" }} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} required />
           </div>
-          <button type="submit" data-magnetic disabled={sending} className="font-mono" style={{ padding: '14px 32px', background: sending ? 'rgba(99,102,241,0.3)' : 'linear-gradient(135deg, #6366F1, #8B5CF6)', color: '#fff', border: 'none', borderRadius: '10px', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.1em', transition: 'all 0.3s ease', alignSelf: 'flex-start', boxShadow: '0 4px 20px rgba(99,102,241,0.3)' }}>
-            {sending ? '>> SENDING...' : '>> SEND MESSAGE'}
-          </button>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <button
+              type="submit"
+              data-magnetic
+              disabled={status.state === 'sending'}
+              className="font-mono"
+              style={{
+                padding: '14px 32px',
+                background: status.state === 'sending' ? 'rgba(99,102,241,0.3)' : 'linear-gradient(135deg, #6366F1, #8B5CF6)',
+                color: '#fff',
+                border: 'none',
+                borderRadius: '10px',
+                fontSize: '0.85rem',
+                fontWeight: 600,
+                letterSpacing: '0.1em',
+                transition: 'all 0.3s ease',
+                alignSelf: 'flex-start',
+                boxShadow: '0 4px 20px rgba(99,102,241,0.3)',
+                cursor: status.state === 'sending' ? 'not-allowed' : 'pointer',
+              }}
+            >
+              {status.state === 'sending' ? '>> TRANSMITTING...' : '>> SEND MESSAGE'}
+            </button>
+
+            {status.message && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="font-mono"
+                style={{
+                  padding: '12px 16px',
+                  borderRadius: '8px',
+                  fontSize: '0.82rem',
+                  lineHeight: 1.5,
+                  background: status.state === 'success' ? 'rgba(34, 197, 94, 0.12)' : 'rgba(239, 68, 68, 0.12)',
+                  border: status.state === 'success' ? '1px solid rgba(34, 197, 94, 0.35)' : '1px solid rgba(239, 68, 68, 0.35)',
+                  color: status.state === 'success' ? '#4ADE80' : '#F87171',
+                }}
+              >
+                {status.message}
+              </motion.div>
+            )}
+          </div>
         </form>
       </motion.div>
     </section>
